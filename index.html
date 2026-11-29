@@ -5,7 +5,7 @@
 <!-- CSP : scripts de l'app seulement (le script de thème en ligne est autorisé par son hash :
      à recalculer s'il change d'un octet), connexions limitées au projet Supabase. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-G/D5t29VUhJ418os6pq39/DXQ5k+bi7WEcjSaxITEnE='; connect-src 'self' https://awpvoiqnfcdppbjdunfo.supabase.co wss://awpvoiqnfcdppbjdunfo.supabase.co; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Pilotage">
@@ -31,14 +31,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
 <!-- ?v= : à incrémenter avec CACHE dans sw.js. Un ancien service worker ne trouve pas ces URL
      dans son cache, donc il ne peut pas mélanger des fichiers de deux versions. -->
-<link rel="stylesheet" href="css/tokens.css?v=9">
-<link rel="stylesheet" href="css/base.css?v=9">
-<link rel="stylesheet" href="css/shell.css?v=9">
-<link rel="stylesheet" href="css/hero.css?v=9">
-<link rel="stylesheet" href="css/activity.css?v=9">
-<link rel="stylesheet" href="css/months.css?v=9">
-<link rel="stylesheet" href="css/projection.css?v=9">
-<link rel="stylesheet" href="css/overlays.css?v=9">
+<link rel="stylesheet" href="css/tokens.css?v=10">
+<link rel="stylesheet" href="css/base.css?v=10">
+<link rel="stylesheet" href="css/shell.css?v=10">
+<link rel="stylesheet" href="css/hero.css?v=10">
+<link rel="stylesheet" href="css/activity.css?v=10">
+<link rel="stylesheet" href="css/months.css?v=10">
+<link rel="stylesheet" href="css/projection.css?v=10">
+<link rel="stylesheet" href="css/overlays.css?v=10">
 </head>
 <body>
 <div class="aurora" aria-hidden="true"><span class="stars"></span><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
@@ -299,18 +299,18 @@
      Il était chargé depuis jsDelivr en version flottante (@2), sans contrôle
      d'intégrité, dans la page où sont saisis le mot de passe et le code TOTP. -->
 <script src="vendor/supabase-js-2.118.0.js"></script>
-<script src="supabase-config.js?v=9"></script>
-<script src="data.js?v=9"></script>
-<script src="icons.js?v=9"></script>
-<script src="charts.js?v=9"></script>
-<script src="render-balance.js?v=9"></script>
-<script src="render-stats.js?v=9"></script>
-<script src="render-months.js?v=9"></script>
-<script src="render-projection.js?v=9"></script>
-<script src="render-overlays.js?v=9"></script>
-<script src="render.js?v=9"></script>
-<script src="supabase-crypto.js?v=9"></script>
-<script src="supabase-sync.js?v=9"></script>
-<script src="main.js?v=9"></script>
+<script src="supabase-config.js?v=10"></script>
+<script src="data.js?v=10"></script>
+<script src="icons.js?v=10"></script>
+<script src="charts.js?v=10"></script>
+<script src="render-balance.js?v=10"></script>
+<script src="render-stats.js?v=10"></script>
+<script src="render-months.js?v=10"></script>
+<script src="render-projection.js?v=10"></script>
+<script src="render-overlays.js?v=10"></script>
+<script src="render.js?v=10"></script>
+<script src="supabase-crypto.js?v=10"></script>
+<script src="supabase-sync.js?v=10"></script>
+<script src="main.js?v=10"></script>
 </body>
 </html>

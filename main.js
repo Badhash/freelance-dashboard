@@ -174,6 +174,17 @@ function toggleTheme() {
 }
 document.getElementById('theme-toggle').addEventListener('click', toggleTheme);
 
+// ---------------------------------------------------------------- zoom bloqué (iOS)
+// Safari iOS ignore user-scalable=no du viewport : le pincement est bloqué via les événements
+// gesture* (propres à WebKit) et les touchmove à plusieurs doigts. Le double-tap est neutralisé
+// par touch-action: pan-x pan-y (base.css). Le défilement à un doigt reste intact.
+['gesturestart', 'gesturechange', 'gestureend'].forEach((type) =>
+  document.addEventListener(type, (e) => e.preventDefault(), { passive: false })
+);
+document.addEventListener('touchmove', (e) => {
+  if (e.touches.length > 1 || (typeof e.scale === 'number' && e.scale !== 1)) e.preventDefault();
+}, { passive: false });
+
 // ---------------------------------------------------------------- service worker (PWA), non bloquant
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
