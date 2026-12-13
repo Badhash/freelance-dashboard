@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Reecho — Export CSV Dashboard
 // @namespace    freelance-dashboard
-// @version      2.1.0
+// @version      2.2.0
 // @description  Ajoute un bouton pour exporter toutes les opérations du compte d'activité en CSV (format du dashboard)
 // @match        https://intranet.reecho.eu/*
 // @grant        none
@@ -28,6 +28,9 @@
 // opérations / Page suivante » ; nature lue dans l'attribut title (le tableau
 // affiche « Facturation… » sans le préfixe « Crédit - ») ; libellés renommés
 // ramenés aux libellés historiques que connaît le dashboard (NATURE_ALIASES).
+//
+// v2.2 : en-têtes « Mois * » et « Référence * » (astérisque décoratif) reconnus ;
+// le message « Colonnes introuvables » liste les en-têtes lus.
 
 (function () {
     'use strict';
@@ -194,9 +197,20 @@
                tabs.find(t => norm(t.textContent) === 'operations') || null;
     }
 
+    // Intitulé de colonne comparable : sans les marques décoratives. Depuis décembre 2026,
+    // « Mois » et « Référence » portent un astérisque (<span aria-hidden="true">*</span>) :
+    // lus « mois * », ils ne correspondaient plus à « mois » et l'export s'arrêtait sur
+    // « Colonnes introuvables ». On retire ce qui est masqué aux lecteurs d'écran, puis tout
+    // ce qui n'est ni lettre, ni chiffre, ni « / » (« Encaissé/Payé »).
+    function headText(th) {
+        const clone = th.cloneNode(true);
+        clone.querySelectorAll('[aria-hidden="true"]').forEach(el => el.remove());
+        return norm(clone.textContent).replace(/[^\p{L}\p{N}/ ]+/gu, ' ').replace(/\s+/g, ' ').trim();
+    }
+
     function findOperationsTable() {
         for (const table of document.querySelectorAll('table')) {
-            const heads = [...table.querySelectorAll('thead th')].map(th => norm(th.textContent));
+            const heads = [...table.querySelectorAll('thead th')].map(headText);
             if (heads.includes('nature') && (heads.includes('montant ht') || heads.includes('montant'))) return { table, heads };
         }
         return null;
@@ -210,7 +224,10 @@
             if (i === undefined) missing.push(labels[0]);
             idx[field] = i;
         }
-        if (missing.length) throw new Error('Colonnes introuvables dans le tableau : ' + missing.join(', '));
+        if (missing.length) {
+            throw new Error('Colonnes introuvables dans le tableau : ' + missing.join(', ') +
+                ' (en-têtes lus : ' + heads.filter(Boolean).join(', ') + ')');
+        }
         return idx;
     }
 
@@ -245,7 +262,8 @@
     // ============================================================
     // CONVERSIONS
     // ============================================================
-    // "2026-09-30" -> "30/09/2026" ; "—" -> "" ; tout autre format est laissé tel quel.
+    // "2026-09-30" -> "30/09/2026" ; "30/09/2026" (affichage actuel) reste tel quel ;
+    // "—" -> "" ; tout autre format est laissé tel quel.
     function toFrDate(text) {
         const t = (text || '').trim();
         const iso = t.match(/^(\d{4})-(\d{2})-(\d{2})/);
